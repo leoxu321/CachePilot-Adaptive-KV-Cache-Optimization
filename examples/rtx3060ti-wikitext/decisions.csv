@@ -1,0 +1,91 @@
+model,workload,memory_budget_gib,max_perplexity_increase_pct,configuration
+Qwen/Qwen3-0.6B,short-128x32,1.3,5,no feasible configuration
+Qwen/Qwen3-0.6B,short-128x32,1.3,10,no feasible configuration
+Qwen/Qwen3-0.6B,short-128x32,1.3,20,nf4
+Qwen/Qwen3-0.6B,short-128x32,1.5,5,fp16
+Qwen/Qwen3-0.6B,short-128x32,1.5,10,fp16
+Qwen/Qwen3-0.6B,short-128x32,1.5,20,fp16
+Qwen/Qwen3-0.6B,short-128x32,2,5,fp16
+Qwen/Qwen3-0.6B,short-128x32,2,10,fp16
+Qwen/Qwen3-0.6B,short-128x32,2,20,fp16
+Qwen/Qwen3-0.6B,short-128x32,3,5,fp16
+Qwen/Qwen3-0.6B,short-128x32,3,10,fp16
+Qwen/Qwen3-0.6B,short-128x32,3,20,fp16
+Qwen/Qwen3-0.6B,short-128x32,7,5,fp16
+Qwen/Qwen3-0.6B,short-128x32,7,10,fp16
+Qwen/Qwen3-0.6B,short-128x32,7,20,fp16
+Qwen/Qwen3-0.6B,medium-512x32,1.3,5,no feasible configuration
+Qwen/Qwen3-0.6B,medium-512x32,1.3,10,no feasible configuration
+Qwen/Qwen3-0.6B,medium-512x32,1.3,20,no feasible configuration
+Qwen/Qwen3-0.6B,medium-512x32,1.5,5,fp16
+Qwen/Qwen3-0.6B,medium-512x32,1.5,10,fp16
+Qwen/Qwen3-0.6B,medium-512x32,1.5,20,fp16
+Qwen/Qwen3-0.6B,medium-512x32,2,5,fp16
+Qwen/Qwen3-0.6B,medium-512x32,2,10,fp16
+Qwen/Qwen3-0.6B,medium-512x32,2,20,fp16
+Qwen/Qwen3-0.6B,medium-512x32,3,5,fp16
+Qwen/Qwen3-0.6B,medium-512x32,3,10,fp16
+Qwen/Qwen3-0.6B,medium-512x32,3,20,fp16
+Qwen/Qwen3-0.6B,medium-512x32,7,5,fp16
+Qwen/Qwen3-0.6B,medium-512x32,7,10,fp16
+Qwen/Qwen3-0.6B,medium-512x32,7,20,fp16
+Qwen/Qwen3-0.6B,long-2048x32,1.3,5,no feasible configuration
+Qwen/Qwen3-0.6B,long-2048x32,1.3,10,no feasible configuration
+Qwen/Qwen3-0.6B,long-2048x32,1.3,20,no feasible configuration
+Qwen/Qwen3-0.6B,long-2048x32,1.5,5,no feasible configuration
+Qwen/Qwen3-0.6B,long-2048x32,1.5,10,no feasible configuration
+Qwen/Qwen3-0.6B,long-2048x32,1.5,20,no feasible configuration
+Qwen/Qwen3-0.6B,long-2048x32,2,5,no feasible configuration
+Qwen/Qwen3-0.6B,long-2048x32,2,10,no feasible configuration
+Qwen/Qwen3-0.6B,long-2048x32,2,20,nf4
+Qwen/Qwen3-0.6B,long-2048x32,3,5,fp16
+Qwen/Qwen3-0.6B,long-2048x32,3,10,fp16
+Qwen/Qwen3-0.6B,long-2048x32,3,20,fp16
+Qwen/Qwen3-0.6B,long-2048x32,7,5,fp16
+Qwen/Qwen3-0.6B,long-2048x32,7,10,fp16
+Qwen/Qwen3-0.6B,long-2048x32,7,20,fp16
+Qwen/Qwen2.5-1.5B-Instruct,short-128x32,1.3,5,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,short-128x32,1.3,10,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,short-128x32,1.3,20,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,short-128x32,1.5,5,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,short-128x32,1.5,10,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,short-128x32,1.5,20,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,short-128x32,2,5,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,short-128x32,2,10,nf4
+Qwen/Qwen2.5-1.5B-Instruct,short-128x32,2,20,nf4
+Qwen/Qwen2.5-1.5B-Instruct,short-128x32,3,5,fp16
+Qwen/Qwen2.5-1.5B-Instruct,short-128x32,3,10,fp16
+Qwen/Qwen2.5-1.5B-Instruct,short-128x32,3,20,fp16
+Qwen/Qwen2.5-1.5B-Instruct,short-128x32,7,5,fp16
+Qwen/Qwen2.5-1.5B-Instruct,short-128x32,7,10,fp16
+Qwen/Qwen2.5-1.5B-Instruct,short-128x32,7,20,fp16
+Qwen/Qwen2.5-1.5B-Instruct,medium-512x32,1.3,5,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,medium-512x32,1.3,10,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,medium-512x32,1.3,20,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,medium-512x32,1.5,5,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,medium-512x32,1.5,10,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,medium-512x32,1.5,20,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,medium-512x32,2,5,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,medium-512x32,2,10,nf4
+Qwen/Qwen2.5-1.5B-Instruct,medium-512x32,2,20,nf4
+Qwen/Qwen2.5-1.5B-Instruct,medium-512x32,3,5,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,medium-512x32,3,10,nf4
+Qwen/Qwen2.5-1.5B-Instruct,medium-512x32,3,20,nf4
+Qwen/Qwen2.5-1.5B-Instruct,medium-512x32,7,5,fp16
+Qwen/Qwen2.5-1.5B-Instruct,medium-512x32,7,10,fp16
+Qwen/Qwen2.5-1.5B-Instruct,medium-512x32,7,20,fp16
+Qwen/Qwen2.5-1.5B-Instruct,long-2048x32,1.3,5,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,long-2048x32,1.3,10,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,long-2048x32,1.3,20,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,long-2048x32,1.5,5,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,long-2048x32,1.5,10,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,long-2048x32,1.5,20,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,long-2048x32,2,5,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,long-2048x32,2,10,nf4
+Qwen/Qwen2.5-1.5B-Instruct,long-2048x32,2,20,nf4
+Qwen/Qwen2.5-1.5B-Instruct,long-2048x32,3,5,no feasible configuration
+Qwen/Qwen2.5-1.5B-Instruct,long-2048x32,3,10,nf4
+Qwen/Qwen2.5-1.5B-Instruct,long-2048x32,3,20,nf4
+Qwen/Qwen2.5-1.5B-Instruct,long-2048x32,7,5,fp16
+Qwen/Qwen2.5-1.5B-Instruct,long-2048x32,7,10,fp16
+Qwen/Qwen2.5-1.5B-Instruct,long-2048x32,7,20,fp16

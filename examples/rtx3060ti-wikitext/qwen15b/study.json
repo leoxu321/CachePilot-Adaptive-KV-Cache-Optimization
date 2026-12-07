@@ -1,0 +1,128 @@
+{
+  "identity": {
+    "config": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "configurations": [
+        "fp16",
+        "nf4"
+      ],
+      "workloads": [
+        {
+          "name": "short-128x32",
+          "prompt_tokens": 128,
+          "output_tokens": 32
+        },
+        {
+          "name": "medium-512x32",
+          "prompt_tokens": 512,
+          "output_tokens": 32
+        },
+        {
+          "name": "long-2048x32",
+          "prompt_tokens": 2048,
+          "output_tokens": 32
+        }
+      ],
+      "warmup_runs": 2,
+      "measured_runs": 5,
+      "seed": 42,
+      "evaluation": {
+        "dataset_manifest": ".cache/datasets/wikitext2/manifest.json",
+        "token_budget": 16384,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true
+      },
+      "results_dir": "results/wikitext-qwen15b",
+      "timeout_seconds": 900,
+      "capacity": null
+    },
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "environment": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+      "cpu": "AMD64 Family 25 Model 33 Stepping 0, AuthenticAMD",
+      "packages": {
+        "cachepilot": "0.2.0",
+        "torch": "2.10.0+cu128",
+        "transformers": "4.57.6",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.49.2",
+        "huggingface-hub": "0.36.2",
+        "tokenizers": "0.22.2",
+        "safetensors": "0.8.0",
+        "numpy": "2.5.4",
+        "PyYAML": "6.0.3"
+      },
+      "cuda_runtime": "12.8",
+      "cudnn": 91002,
+      "drivers": [
+        "610.88"
+      ],
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3060 Ti",
+        "total_memory_bytes": 8589279232,
+        "compute_capability": [
+          8,
+          6
+        ],
+        "uuid": "a2e03a77-241c-ffde-6f93-f63f45032af3"
+      },
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": null,
+        "CUBLAS_WORKSPACE_CONFIG": null,
+        "PYTHONHASHSEED": null,
+        "HF_HUB_OFFLINE": "1",
+        "PYTORCH_CUDA_ALLOC_CONF": null
+      }
+    },
+    "corpus": {
+      "dataset_version": "wikitext-2-raw-v1-test-joined-v1",
+      "source": "Salesforce/wikitext",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "split": "test",
+      "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+      "license": "CC-BY-SA-3.0 / GFDL (see upstream dataset card)",
+      "source_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+      "corpus_sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83",
+      "rows": 4358,
+      "preprocessing": "Join every text row in source order with two LF characters; no stripping or filtering; UTF-8"
+    },
+    "package_source_sha256": "46eb92cbad093fd4b8c3013b1fdd60a1126d1c0f9ef59eb8aa395a4a0672acba",
+    "controller_sha256": "6f170d11bbadbc79af0a55a1e70a49bcbcdc7e49941b27f062951069d3883cae",
+    "design": "four-process-blocks-AB-BA-AB-BA-v1"
+  },
+  "identity_id": "9dc0628a6f46826146843f6cb0df13618c37aca1e873557d02fd26f2b6a6ddfe",
+  "runs": {
+    "block0-short-128x32-fp16": "1d47cb1a72bd75b6cd2192843b361534",
+    "block0-short-128x32-nf4": "dabe6410f89f1dcd921befff697f99b6",
+    "block0-medium-512x32-fp16": "ef7c9b0f54a5b75710a433ea1b3012fe",
+    "block0-medium-512x32-nf4": "eff8770c9ce39a1b500f42d1420ef400",
+    "block0-long-2048x32-fp16": "d05788a027e325be174fd5bbf58b89dd",
+    "block0-long-2048x32-nf4": "21312800beae1d49a4a5c7087bf50b40",
+    "block1-short-128x32-nf4": "fb1704a19e328940f720d605d7ff9fec",
+    "block1-short-128x32-fp16": "f3b2d7e55c8906964d825def5fcec030",
+    "block1-medium-512x32-nf4": "68fc922ffa05eaf08bf7653f512e1a86",
+    "block1-medium-512x32-fp16": "2ccf815317b11fa61330c1134d723ead",
+    "block1-long-2048x32-nf4": "3727f5b508fcea7fc5f56d3bc150d5ee",
+    "block1-long-2048x32-fp16": "b2a8b9ba848339db637304b4f5613ce5",
+    "block2-short-128x32-fp16": "b420985ad76689a9f2ad7a97cc265b57",
+    "block2-short-128x32-nf4": "d0c15f5da39bd5e28b6ca68301cf003d",
+    "block2-medium-512x32-fp16": "c521b92ae2425d96422359aa3f882e29",
+    "block2-medium-512x32-nf4": "a8e0570fd402fb1c48b01aa09dab2cfc",
+    "block2-long-2048x32-fp16": "b84e79dd9ed99a1c277dbd50c48a67f4",
+    "block2-long-2048x32-nf4": "f4ccd5b8354c7b7239713c978c84aa0c",
+    "block3-short-128x32-nf4": "1495c11707fe621bfb849e4359251013",
+    "block3-short-128x32-fp16": "8427e7b07adc400e0405687bde63adfa",
+    "block3-medium-512x32-nf4": "35dce91de6861ddd0807cee7a1a91aac",
+    "block3-medium-512x32-fp16": "c1779e7914962ddf80171cbe329ee486",
+    "block3-long-2048x32-nf4": "5710bf75b93092f69bdcc71bed9f8aad",
+    "block3-long-2048x32-fp16": "322ac7c13658d253fe2d531043e35d5b",
+    "quality-ctx512-fp16": "dea14993f166d4af1ce882bd8fee887b",
+    "quality-ctx512-nf4": "86f2b90d685847d547e5671dd0b63315",
+    "quality-ctx1024-fp16": "d593c34b00244e9142806b08ef3f151a",
+    "quality-ctx1024-nf4": "b3a49f5ec255b825d21f57842bc4553a"
+  },
+  "status": "complete"
+}

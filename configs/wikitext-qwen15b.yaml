@@ -1,0 +1,18 @@
+model: Qwen/Qwen2.5-1.5B-Instruct
+revision: 989aa7980e4cf806f80c7fef2b1adb7bc71aa306
+configurations: [fp16, nf4]
+workloads:
+  - {name: short-128x32, prompt_tokens: 128, output_tokens: 32}
+  - {name: medium-512x32, prompt_tokens: 512, output_tokens: 32}
+  - {name: long-2048x32, prompt_tokens: 2048, output_tokens: 32}
+warmup_runs: 2
+measured_runs: 5
+seed: 42
+evaluation:
+  dataset_manifest: .cache/datasets/wikitext2/manifest.json
+  token_budget: 16384
+  context_tokens: 512
+  stride: 256
+  verify_reference: true
+results_dir: results/wikitext-qwen15b
+timeout_seconds: 900

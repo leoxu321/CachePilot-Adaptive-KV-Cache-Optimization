@@ -124,6 +124,15 @@ def validate_record(record):
                 if window["target_tokens"] != window["input_end"] - window["target_start"]:
                     raise ValueError("Window target count mismatch")
             close(quality["nll_sum"], sum(w["nll_sum"] for w in quality["windows"]), "nll_sum")
+            if protocol.get("verify_reference", False):
+                reference = quality["reference_check"]
+                if reference["passed"] is not True or reference["relative_tolerance"] != 1e-5 or reference["absolute_tolerance"] != 1e-5:
+                    raise ValueError("Invalid reference loss verification")
+                close(reference["nll_sum"], sum(w["reference_nll_sum"] for w in quality["windows"]), "reference_nll_sum")
+                for window in quality["windows"]:
+                    positive(window["reference_nll_sum"], "reference loss", allow_zero=True)
+                    if not math.isclose(window["nll_sum"], window["reference_nll_sum"], rel_tol=1e-5, abs_tol=1e-5):
+                        raise ValueError("Reference loss verification failed")
             close(quality["perplexity"], perplexity(quality["nll_sum"], quality["target_tokens"]), "perplexity")
             phases = [record["load_memory"], record["evaluation_memory"]]
         for phase in phases:

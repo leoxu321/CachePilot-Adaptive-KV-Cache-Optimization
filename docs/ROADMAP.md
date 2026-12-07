@@ -10,11 +10,14 @@
 - Input-length and batch-size capacity search with resume and confirmations.
 - Latency, throughput and largest-context recommendation objectives.
 - Qwen2.5-1.5B-Instruct configuration using the same backend.
+- Hash-verified external evaluation corpora and pinned WikiText-2 preparation.
+- Per-window loss cross-checks against Transformers' masked-label implementation.
+- Alternating-order process-replicate study with quality prefix/context sensitivity.
 
 ## Optional next phases (not implemented)
 
-1. Add several natural prompts per workload and a larger, licensed evaluation
-   corpus; randomize configuration ordering after the required FP16 preflight.
+1. Add several natural timing prompts per workload and disjoint article samples
+   or a second evaluation domain; keep quality and performance conclusions scoped.
 2. Add optional GPU telemetry and repeated sessions to study desktop interference,
    temperature, clock behavior, and confidence intervals.
 3. **KV-cache quantization**: compare an existing supported implementation against

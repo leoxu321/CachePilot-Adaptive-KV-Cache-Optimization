@@ -1,7 +1,5 @@
 """One explicit Transformers/CUDA backend. No offloading or precision fallback."""
 
-import hashlib
-from importlib.resources import files
 import time
 
 from .config import fingerprint
@@ -132,16 +130,16 @@ def generate_once(model, input_ids, output_tokens):
 def evaluate_model(model, tokenizer, config):
     import torch
     import torch.nn.functional as F
-    corpus = files("cachepilot").joinpath("data/quality.txt").read_bytes()
-    if hashlib.sha256(corpus).hexdigest() != DATASET_SHA256:
-        raise ValueError("Versioned quality corpus changed; assign a new dataset version before evaluating")
-    ids = tokenizer.encode(corpus.decode("utf-8"), add_special_tokens=False)
+    from .corpus import load_corpus
+    corpus, metadata = load_corpus(config)
+    ids = tokenizer.encode(corpus, add_special_tokens=False)
     budget = config["token_budget"]
     if len(ids) < budget + 1:
         raise ValueError(f"Corpus has {len(ids)} tokens; needs {budget + 1}. Reduce token_budget.")
     selected = ids[:budget + 1]
     nll_sum = 0.0
     windows = []
+    reference_nll = 0.0
     with torch.inference_mode():
         for start, end, target_start in evaluation_windows(budget, config["context_tokens"], config["stride"]):
             inputs = torch.tensor([selected[start:end]], dtype=torch.long, device="cuda:0")
@@ -154,11 +152,28 @@ def evaluate_model(model, tokenizer, config):
             nll_sum += value
             windows.append({"input_start": start, "input_end": end, "target_start": target_start,
                             "target_tokens": end - target_start, "nll_sum": value})
-            del out, logits, loss, inputs, targets
-    protocol = {**config, "dataset_version": DATASET_VERSION, "corpus_sha256": hashlib.sha256(corpus).hexdigest(),
+            del out, logits, loss, targets
+            if config.get("verify_reference", False):
+                # Independent Transformers shift/masking/reduction path, same target coverage.
+                labels = inputs.clone()
+                labels[:, :target_start - start] = -100
+                reference = model(input_ids=inputs, labels=labels, use_cache=False)
+                ref_value = reference.loss.item() * (end - target_start)
+                reference_nll += ref_value
+                windows[-1]["reference_nll_sum"] = ref_value
+                del labels, reference
+            del inputs
+    protocol = {**config, **metadata,
                 "token_ids_sha256": fingerprint(selected), "available_tokens": len(ids),
                 "add_special_tokens": False, "chat_template": False,
                 "rule": "sliding-window-v1; first token context only; each target scored once"}
-    return {"perplexity": perplexity(nll_sum, budget), "nll_sum": nll_sum,
+    result = {"perplexity": perplexity(nll_sum, budget), "nll_sum": nll_sum,
             "target_tokens": budget, "protocol": protocol,
             "protocol_id": fingerprint(protocol), "windows": windows}
+    if config.get("verify_reference", False):
+        import math
+        if not all(math.isclose(w["nll_sum"], w["reference_nll_sum"], rel_tol=1e-5, abs_tol=1e-5) for w in windows):
+            raise ValueError("Perplexity implementation disagrees with Transformers reference loss")
+        result["reference_check"] = {"passed": True, "nll_sum": reference_nll,
+                                     "relative_tolerance": 1e-5, "absolute_tolerance": 1e-5}
+    return result

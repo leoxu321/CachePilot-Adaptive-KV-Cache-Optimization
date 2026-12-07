@@ -1,5 +1,8 @@
 # Hardware-aware tuning validation
 
+This is the historical November tuning validation. The newer external-dataset
+study is recorded in [December dataset validation](DATASET_STUDY_VALIDATION.md).
+
 Final verification: **2026-11-11**. The GPU experiments completed on the evening
 of 2026-11-08 America/New_York (raw timestamps are UTC). All experiments ran on
 the local RTX 3060 Ti under native Windows CUDA. No driver or system-wide CUDA

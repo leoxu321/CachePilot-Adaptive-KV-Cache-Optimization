@@ -31,6 +31,29 @@ Optional future work is in the
 
 ## Measured tuning results
 
+The newer [public-dataset study](docs/DATASET_STUDY.md) adds a pinned WikiText-2
+test corpus, 16,384 scored targets per model, reference-loss verification,
+four alternating-order process pairs per workload, and evaluation-protocol
+sensitivity checks. It tests the earlier findings on a larger external corpus;
+the historical measurements below remain unchanged.
+
+Run the full study with `scripts/run_dataset_study.py` and regenerate its
+comparison/constraint tables with `scripts/analyze_dataset_study.py`. The usual
+`benchmark` and `evaluate` commands also accept the new `configs/wikitext-*.yaml`
+files. See the study guide for exact commands, dataset provenance, boundaries,
+and interpretation limits.
+
+**Measured on December 6, 2026:** 56 successful workers, 240 timed generations,
+and 384 passing window-level reference-loss checks. NF4 increased WikiText PPL
+by **13.52% (0.6B)** and **8.30% (1.5B)**. For 1.5B it reduced reserved memory by
+**45–49%**, but was slower in every process pair. The 1.5B quality penalty changed
+from **3.42% at 1K targets to 8.30% at 16K**, changing the outcome at a 5% limit.
+
+See the [full real-data report](examples/rtx3060ti-wikitext/report.md),
+[raw evidence](examples/rtx3060ti-wikitext/README.md), and
+[resume/interview notes](docs/RESUME_NOTES.md). Timing still uses controlled
+synthetic prompts; WikiText supplies the quality evaluation.
+
 <!-- measured-results:start -->
 Generated from validated raw measurements; compare precisions within each workload/model only.
 

@@ -1,0 +1,743 @@
+{
+  "schema_version": 2,
+  "kind": "evaluate",
+  "status": "ok",
+  "created_at": "2026-12-07T00:08:11.783321+00:00",
+  "run_id": "dea14993f166d4af1ce882bd8fee887b",
+  "configuration": "fp16",
+  "config": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "configurations": [
+      "fp16",
+      "nf4"
+    ],
+    "workloads": [
+      {
+        "name": "short-128x32",
+        "prompt_tokens": 128,
+        "output_tokens": 32
+      },
+      {
+        "name": "medium-512x32",
+        "prompt_tokens": 512,
+        "output_tokens": 32
+      },
+      {
+        "name": "long-2048x32",
+        "prompt_tokens": 2048,
+        "output_tokens": 32
+      }
+    ],
+    "warmup_runs": 2,
+    "measured_runs": 5,
+    "seed": 42,
+    "evaluation": {
+      "dataset_manifest": ".cache/datasets/wikitext2/manifest.json",
+      "token_budget": 16384,
+      "context_tokens": 512,
+      "stride": 256,
+      "verify_reference": true
+    },
+    "results_dir": "results/wikitext-qwen15b",
+    "timeout_seconds": 900,
+    "capacity": null
+  },
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "settings": {
+    "backend": "transformers",
+    "attention": "sdpa",
+    "kv_cache": "dynamic",
+    "kv_dtype": "float16",
+    "compute_dtype": "float16",
+    "generation": "greedy",
+    "enable_thinking": false,
+    "stop_on_eos": false,
+    "cpu_offload": false,
+    "device": "cuda:0",
+    "tf32": false,
+    "prompt_recipe": "synthetic-chat-v1",
+    "measurement_version": 2
+  },
+  "precision": {
+    "weights": "float16",
+    "compute": "float16",
+    "kv": "float16"
+  },
+  "workload": null,
+  "measurement_boundary": "device-resident input through last device token; no text decoding",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+    "executable": "E:\\Projects\\CachePilot-Adaptive-KV-Cache-Optimization\\.venv\\Scripts\\python.exe",
+    "machine": "AMD64",
+    "cpu": "AMD64 Family 25 Model 33 Stepping 0, AuthenticAMD",
+    "system_ram_bytes": 34253627392,
+    "packages": {
+      "cachepilot": "0.2.0",
+      "torch": "2.10.0+cu128",
+      "transformers": "4.57.6",
+      "accelerate": "1.12.0",
+      "bitsandbytes": "0.49.2",
+      "huggingface-hub": "0.36.2",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.8.0",
+      "numpy": "2.5.4",
+      "PyYAML": "6.0.3"
+    },
+    "cuda_available": true,
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": null,
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "PYTHONHASHSEED": "42",
+      "HF_HUB_OFFLINE": "1",
+      "PYTORCH_CUDA_ALLOC_CONF": null
+    },
+    "nvidia_smi": "0, NVIDIA GeForce RTX 3060 Ti, GPU-a2e03a77-241c-ffde-6f93-f63f45032af3, 610.88, 8192, 2270",
+    "torch_cuda_runtime": "12.8",
+    "cudnn_version": 91002,
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3060 Ti",
+      "total_memory_bytes": 8589279232,
+      "free_memory_bytes": 7486832640,
+      "runtime_total_bytes": 8589279232,
+      "compute_capability": [
+        8,
+        6
+      ],
+      "uuid": "a2e03a77-241c-ffde-6f93-f63f45032af3"
+    },
+    "missing_inference_packages": [],
+    "inference_ready": true,
+    "guidance": "CUDA is ready; native Windows is supported. WSL2 is optional."
+  },
+  "suite_identity": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "settings": {
+      "backend": "transformers",
+      "attention": "sdpa",
+      "kv_cache": "dynamic",
+      "kv_dtype": "float16",
+      "compute_dtype": "float16",
+      "generation": "greedy",
+      "enable_thinking": false,
+      "stop_on_eos": false,
+      "cpu_offload": false,
+      "device": "cuda:0",
+      "tf32": false,
+      "prompt_recipe": "synthetic-chat-v1",
+      "measurement_version": 2
+    },
+    "seed": 42,
+    "evaluation": {
+      "dataset_manifest": ".cache/datasets/wikitext2/manifest.json",
+      "token_budget": 16384,
+      "context_tokens": 512,
+      "stride": 256,
+      "verify_reference": true
+    },
+    "corpus_sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83",
+    "environment": {
+      "os": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+      "cpu": "AMD64 Family 25 Model 33 Stepping 0, AuthenticAMD",
+      "packages": {
+        "cachepilot": "0.2.0",
+        "torch": "2.10.0+cu128",
+        "transformers": "4.57.6",
+        "accelerate": "1.12.0",
+        "bitsandbytes": "0.49.2",
+        "huggingface-hub": "0.36.2",
+        "tokenizers": "0.22.2",
+        "safetensors": "0.8.0",
+        "numpy": "2.5.4",
+        "PyYAML": "6.0.3"
+      },
+      "cuda_runtime": "12.8",
+      "cudnn": 91002,
+      "drivers": [
+        "610.88"
+      ],
+      "gpu": {
+        "name": "NVIDIA GeForce RTX 3060 Ti",
+        "total_memory_bytes": 8589279232,
+        "compute_capability": [
+          8,
+          6
+        ],
+        "uuid": "a2e03a77-241c-ffde-6f93-f63f45032af3"
+      },
+      "environment": {
+        "CUDA_VISIBLE_DEVICES": null,
+        "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+        "PYTHONHASHSEED": "42",
+        "HF_HUB_OFFLINE": "1",
+        "PYTORCH_CUDA_ALLOC_CONF": null
+      }
+    }
+  },
+  "suite_id": "4b318f2273d6bea6670adc6ba8807aeb3e73b4d213a182ad647bf669453479e2",
+  "load_s": 5.14929470000061,
+  "load_memory": {
+    "peak_allocated_bytes": 3103933440,
+    "peak_reserved_bytes": 3179282432
+  },
+  "actual_model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "quantization": null,
+  "quality": {
+    "perplexity": 9.26774331025648,
+    "nll_sum": 36479.6298828125,
+    "target_tokens": 16384,
+    "protocol": {
+      "dataset_manifest": ".cache/datasets/wikitext2/manifest.json",
+      "token_budget": 16384,
+      "context_tokens": 512,
+      "stride": 256,
+      "verify_reference": true,
+      "dataset_version": "wikitext-2-raw-v1-test-joined-v1",
+      "source": "Salesforce/wikitext",
+      "revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "split": "test",
+      "url": "https://huggingface.co/datasets/Salesforce/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-2-raw-v1/test-00000-of-00001.parquet",
+      "license": "CC-BY-SA-3.0 / GFDL (see upstream dataset card)",
+      "source_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+      "corpus_sha256": "696cca6b65a171b0a358a4be6732cdfdf2dd6164a32e20fd70e3c13fc4dfae83",
+      "rows": 4358,
+      "preprocessing": "Join every text row in source order with two LF characters; no stripping or filtering; UTF-8",
+      "token_ids_sha256": "36106ea03a06c6fcda39f883505a7a1ae2522d88d83406d6a707ca757cb44522",
+      "available_tokens": 299078,
+      "add_special_tokens": false,
+      "chat_template": false,
+      "rule": "sliding-window-v1; first token context only; each target scored once"
+    },
+    "protocol_id": "1f6e1d474e7d8b29eccee5a80092fba64ee0d99e4f8a58f0a58e3eacc691dada",
+    "windows": [
+      {
+        "input_start": 0,
+        "input_end": 257,
+        "target_start": 1,
+        "target_tokens": 256,
+        "nll_sum": 648.447998046875,
+        "reference_nll_sum": 648.447998046875
+      },
+      {
+        "input_start": 1,
+        "input_end": 513,
+        "target_start": 257,
+        "target_tokens": 256,
+        "nll_sum": 487.6678466796875,
+        "reference_nll_sum": 487.6678466796875
+      },
+      {
+        "input_start": 257,
+        "input_end": 769,
+        "target_start": 513,
+        "target_tokens": 256,
+        "nll_sum": 635.8343505859375,
+        "reference_nll_sum": 635.8343505859375
+      },
+      {
+        "input_start": 513,
+        "input_end": 1025,
+        "target_start": 769,
+        "target_tokens": 256,
+        "nll_sum": 661.88427734375,
+        "reference_nll_sum": 661.88427734375
+      },
+      {
+        "input_start": 769,
+        "input_end": 1281,
+        "target_start": 1025,
+        "target_tokens": 256,
+        "nll_sum": 659.7288818359375,
+        "reference_nll_sum": 659.7288818359375
+      },
+      {
+        "input_start": 1025,
+        "input_end": 1537,
+        "target_start": 1281,
+        "target_tokens": 256,
+        "nll_sum": 570.1243896484375,
+        "reference_nll_sum": 570.1243896484375
+      },
+      {
+        "input_start": 1281,
+        "input_end": 1793,
+        "target_start": 1537,
+        "target_tokens": 256,
+        "nll_sum": 672.272705078125,
+        "reference_nll_sum": 672.272705078125
+      },
+      {
+        "input_start": 1537,
+        "input_end": 2049,
+        "target_start": 1793,
+        "target_tokens": 256,
+        "nll_sum": 572.1026000976562,
+        "reference_nll_sum": 572.1026000976562
+      },
+      {
+        "input_start": 1793,
+        "input_end": 2305,
+        "target_start": 2049,
+        "target_tokens": 256,
+        "nll_sum": 595.1519165039062,
+        "reference_nll_sum": 595.1519165039062
+      },
+      {
+        "input_start": 2049,
+        "input_end": 2561,
+        "target_start": 2305,
+        "target_tokens": 256,
+        "nll_sum": 570.6602783203125,
+        "reference_nll_sum": 570.6602783203125
+      },
+      {
+        "input_start": 2305,
+        "input_end": 2817,
+        "target_start": 2561,
+        "target_tokens": 256,
+        "nll_sum": 627.99365234375,
+        "reference_nll_sum": 627.99365234375
+      },
+      {
+        "input_start": 2561,
+        "input_end": 3073,
+        "target_start": 2817,
+        "target_tokens": 256,
+        "nll_sum": 633.2235107421875,
+        "reference_nll_sum": 633.2235107421875
+      },
+      {
+        "input_start": 2817,
+        "input_end": 3329,
+        "target_start": 3073,
+        "target_tokens": 256,
+        "nll_sum": 651.1044921875,
+        "reference_nll_sum": 651.1044921875
+      },
+      {
+        "input_start": 3073,
+        "input_end": 3585,
+        "target_start": 3329,
+        "target_tokens": 256,
+        "nll_sum": 615.8505859375,
+        "reference_nll_sum": 615.8505859375
+      },
+      {
+        "input_start": 3329,
+        "input_end": 3841,
+        "target_start": 3585,
+        "target_tokens": 256,
+        "nll_sum": 630.57958984375,
+        "reference_nll_sum": 630.57958984375
+      },
+      {
+        "input_start": 3585,
+        "input_end": 4097,
+        "target_start": 3841,
+        "target_tokens": 256,
+        "nll_sum": 711.6611328125,
+        "reference_nll_sum": 711.6611328125
+      },
+      {
+        "input_start": 3841,
+        "input_end": 4353,
+        "target_start": 4097,
+        "target_tokens": 256,
+        "nll_sum": 727.7078857421875,
+        "reference_nll_sum": 727.7078857421875
+      },
+      {
+        "input_start": 4097,
+        "input_end": 4609,
+        "target_start": 4353,
+        "target_tokens": 256,
+        "nll_sum": 702.6407470703125,
+        "reference_nll_sum": 702.6407470703125
+      },
+      {
+        "input_start": 4353,
+        "input_end": 4865,
+        "target_start": 4609,
+        "target_tokens": 256,
+        "nll_sum": 700.187255859375,
+        "reference_nll_sum": 700.187255859375
+      },
+      {
+        "input_start": 4609,
+        "input_end": 5121,
+        "target_start": 4865,
+        "target_tokens": 256,
+        "nll_sum": 713.2117309570312,
+        "reference_nll_sum": 713.2117309570312
+      },
+      {
+        "input_start": 4865,
+        "input_end": 5377,
+        "target_start": 5121,
+        "target_tokens": 256,
+        "nll_sum": 628.5432739257812,
+        "reference_nll_sum": 628.5432739257812
+      },
+      {
+        "input_start": 5121,
+        "input_end": 5633,
+        "target_start": 5377,
+        "target_tokens": 256,
+        "nll_sum": 629.4189453125,
+        "reference_nll_sum": 629.4189453125
+      },
+      {
+        "input_start": 5377,
+        "input_end": 5889,
+        "target_start": 5633,
+        "target_tokens": 256,
+        "nll_sum": 614.6319580078125,
+        "reference_nll_sum": 614.6319580078125
+      },
+      {
+        "input_start": 5633,
+        "input_end": 6145,
+        "target_start": 5889,
+        "target_tokens": 256,
+        "nll_sum": 686.455810546875,
+        "reference_nll_sum": 686.455810546875
+      },
+      {
+        "input_start": 5889,
+        "input_end": 6401,
+        "target_start": 6145,
+        "target_tokens": 256,
+        "nll_sum": 721.0557250976562,
+        "reference_nll_sum": 721.0557250976562
+      },
+      {
+        "input_start": 6145,
+        "input_end": 6657,
+        "target_start": 6401,
+        "target_tokens": 256,
+        "nll_sum": 737.89404296875,
+        "reference_nll_sum": 737.89404296875
+      },
+      {
+        "input_start": 6401,
+        "input_end": 6913,
+        "target_start": 6657,
+        "target_tokens": 256,
+        "nll_sum": 716.3428344726562,
+        "reference_nll_sum": 716.3428344726562
+      },
+      {
+        "input_start": 6657,
+        "input_end": 7169,
+        "target_start": 6913,
+        "target_tokens": 256,
+        "nll_sum": 541.2127075195312,
+        "reference_nll_sum": 541.2127075195312
+      },
+      {
+        "input_start": 6913,
+        "input_end": 7425,
+        "target_start": 7169,
+        "target_tokens": 256,
+        "nll_sum": 542.4462890625,
+        "reference_nll_sum": 542.4462890625
+      },
+      {
+        "input_start": 7169,
+        "input_end": 7681,
+        "target_start": 7425,
+        "target_tokens": 256,
+        "nll_sum": 558.6375122070312,
+        "reference_nll_sum": 558.6375122070312
+      },
+      {
+        "input_start": 7425,
+        "input_end": 7937,
+        "target_start": 7681,
+        "target_tokens": 256,
+        "nll_sum": 698.14013671875,
+        "reference_nll_sum": 698.14013671875
+      },
+      {
+        "input_start": 7681,
+        "input_end": 8193,
+        "target_start": 7937,
+        "target_tokens": 256,
+        "nll_sum": 690.824951171875,
+        "reference_nll_sum": 690.824951171875
+      },
+      {
+        "input_start": 7937,
+        "input_end": 8449,
+        "target_start": 8193,
+        "target_tokens": 256,
+        "nll_sum": 385.2416076660156,
+        "reference_nll_sum": 385.2416076660156
+      },
+      {
+        "input_start": 8193,
+        "input_end": 8705,
+        "target_start": 8449,
+        "target_tokens": 256,
+        "nll_sum": 361.9898681640625,
+        "reference_nll_sum": 361.9898681640625
+      },
+      {
+        "input_start": 8449,
+        "input_end": 8961,
+        "target_start": 8705,
+        "target_tokens": 256,
+        "nll_sum": 633.5438232421875,
+        "reference_nll_sum": 633.5438232421875
+      },
+      {
+        "input_start": 8705,
+        "input_end": 9217,
+        "target_start": 8961,
+        "target_tokens": 256,
+        "nll_sum": 660.6015625,
+        "reference_nll_sum": 660.6015625
+      },
+      {
+        "input_start": 8961,
+        "input_end": 9473,
+        "target_start": 9217,
+        "target_tokens": 256,
+        "nll_sum": 813.152587890625,
+        "reference_nll_sum": 813.152587890625
+      },
+      {
+        "input_start": 9217,
+        "input_end": 9729,
+        "target_start": 9473,
+        "target_tokens": 256,
+        "nll_sum": 567.8062133789062,
+        "reference_nll_sum": 567.8062133789062
+      },
+      {
+        "input_start": 9473,
+        "input_end": 9985,
+        "target_start": 9729,
+        "target_tokens": 256,
+        "nll_sum": 584.1591796875,
+        "reference_nll_sum": 584.1591796875
+      },
+      {
+        "input_start": 9729,
+        "input_end": 10241,
+        "target_start": 9985,
+        "target_tokens": 256,
+        "nll_sum": 591.3816528320312,
+        "reference_nll_sum": 591.3816528320312
+      },
+      {
+        "input_start": 9985,
+        "input_end": 10497,
+        "target_start": 10241,
+        "target_tokens": 256,
+        "nll_sum": 577.94677734375,
+        "reference_nll_sum": 577.94677734375
+      },
+      {
+        "input_start": 10241,
+        "input_end": 10753,
+        "target_start": 10497,
+        "target_tokens": 256,
+        "nll_sum": 462.9957275390625,
+        "reference_nll_sum": 462.9957275390625
+      },
+      {
+        "input_start": 10497,
+        "input_end": 11009,
+        "target_start": 10753,
+        "target_tokens": 256,
+        "nll_sum": 551.2928466796875,
+        "reference_nll_sum": 551.2928466796875
+      },
+      {
+        "input_start": 10753,
+        "input_end": 11265,
+        "target_start": 11009,
+        "target_tokens": 256,
+        "nll_sum": 589.3218994140625,
+        "reference_nll_sum": 589.3218994140625
+      },
+      {
+        "input_start": 11009,
+        "input_end": 11521,
+        "target_start": 11265,
+        "target_tokens": 256,
+        "nll_sum": 431.6969299316406,
+        "reference_nll_sum": 431.6969299316406
+      },
+      {
+        "input_start": 11265,
+        "input_end": 11777,
+        "target_start": 11521,
+        "target_tokens": 256,
+        "nll_sum": 365.7649841308594,
+        "reference_nll_sum": 365.7649841308594
+      },
+      {
+        "input_start": 11521,
+        "input_end": 12033,
+        "target_start": 11777,
+        "target_tokens": 256,
+        "nll_sum": 459.838623046875,
+        "reference_nll_sum": 459.838623046875
+      },
+      {
+        "input_start": 11777,
+        "input_end": 12289,
+        "target_start": 12033,
+        "target_tokens": 256,
+        "nll_sum": 285.10137939453125,
+        "reference_nll_sum": 285.10137939453125
+      },
+      {
+        "input_start": 12033,
+        "input_end": 12545,
+        "target_start": 12289,
+        "target_tokens": 256,
+        "nll_sum": 388.24951171875,
+        "reference_nll_sum": 388.24951171875
+      },
+      {
+        "input_start": 12289,
+        "input_end": 12801,
+        "target_start": 12545,
+        "target_tokens": 256,
+        "nll_sum": 408.9280090332031,
+        "reference_nll_sum": 408.9280090332031
+      },
+      {
+        "input_start": 12545,
+        "input_end": 13057,
+        "target_start": 12801,
+        "target_tokens": 256,
+        "nll_sum": 434.704345703125,
+        "reference_nll_sum": 434.704345703125
+      },
+      {
+        "input_start": 12801,
+        "input_end": 13313,
+        "target_start": 13057,
+        "target_tokens": 256,
+        "nll_sum": 424.1816711425781,
+        "reference_nll_sum": 424.1816711425781
+      },
+      {
+        "input_start": 13057,
+        "input_end": 13569,
+        "target_start": 13313,
+        "target_tokens": 256,
+        "nll_sum": 314.260498046875,
+        "reference_nll_sum": 314.260498046875
+      },
+      {
+        "input_start": 13313,
+        "input_end": 13825,
+        "target_start": 13569,
+        "target_tokens": 256,
+        "nll_sum": 361.5965576171875,
+        "reference_nll_sum": 361.5965576171875
+      },
+      {
+        "input_start": 13569,
+        "input_end": 14081,
+        "target_start": 13825,
+        "target_tokens": 256,
+        "nll_sum": 477.3842468261719,
+        "reference_nll_sum": 477.3842468261719
+      },
+      {
+        "input_start": 13825,
+        "input_end": 14337,
+        "target_start": 14081,
+        "target_tokens": 256,
+        "nll_sum": 429.9559326171875,
+        "reference_nll_sum": 429.9559326171875
+      },
+      {
+        "input_start": 14081,
+        "input_end": 14593,
+        "target_start": 14337,
+        "target_tokens": 256,
+        "nll_sum": 530.620849609375,
+        "reference_nll_sum": 530.620849609375
+      },
+      {
+        "input_start": 14337,
+        "input_end": 14849,
+        "target_start": 14593,
+        "target_tokens": 256,
+        "nll_sum": 616.607177734375,
+        "reference_nll_sum": 616.607177734375
+      },
+      {
+        "input_start": 14593,
+        "input_end": 15105,
+        "target_start": 14849,
+        "target_tokens": 256,
+        "nll_sum": 494.83404541015625,
+        "reference_nll_sum": 494.83404541015625
+      },
+      {
+        "input_start": 14849,
+        "input_end": 15361,
+        "target_start": 15105,
+        "target_tokens": 256,
+        "nll_sum": 533.1978759765625,
+        "reference_nll_sum": 533.1978759765625
+      },
+      {
+        "input_start": 15105,
+        "input_end": 15617,
+        "target_start": 15361,
+        "target_tokens": 256,
+        "nll_sum": 644.1209716796875,
+        "reference_nll_sum": 644.1209716796875
+      },
+      {
+        "input_start": 15361,
+        "input_end": 15873,
+        "target_start": 15617,
+        "target_tokens": 256,
+        "nll_sum": 487.4090576171875,
+        "reference_nll_sum": 487.4090576171875
+      },
+      {
+        "input_start": 15617,
+        "input_end": 16129,
+        "target_start": 15873,
+        "target_tokens": 256,
+        "nll_sum": 512.6917724609375,
+        "reference_nll_sum": 512.6917724609375
+      },
+      {
+        "input_start": 15873,
+        "input_end": 16385,
+        "target_start": 16129,
+        "target_tokens": 256,
+        "nll_sum": 545.4116821289062,
+        "reference_nll_sum": 545.4116821289062
+      }
+    ],
+    "reference_check": {
+      "passed": true,
+      "nll_sum": 36479.6298828125,
+      "relative_tolerance": 1e-05,
+      "absolute_tolerance": 1e-05
+    }
+  },
+  "evaluation_s": 11.863483899999665,
+  "evaluation_memory": {
+    "peak_allocated_bytes": 3901531136,
+    "peak_reserved_bytes": 4397727744
+  },
+  "peak_allocated_bytes": 3901531136,
+  "peak_reserved_bytes": 4397727744
+}

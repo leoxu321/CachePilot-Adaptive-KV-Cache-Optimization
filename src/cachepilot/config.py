@@ -91,7 +91,11 @@ def parse_config(raw):
     integer(raw["seed"], "seed", 0)
     integer(raw["timeout_seconds"], "timeout_seconds")
     ev = raw["evaluation"]
-    keys(ev, ("token_budget", "context_tokens", "stride"), "evaluation")
+    keys(ev, ("token_budget", "context_tokens", "stride", "dataset_manifest", "verify_reference"), "evaluation")
+    if "dataset_manifest" in ev and (not isinstance(ev["dataset_manifest"], str) or not ev["dataset_manifest"]):
+        raise ValueError("dataset_manifest must be a nonempty path relative to working directory")
+    if "verify_reference" in ev and type(ev["verify_reference"]) is not bool:
+        raise ValueError("verify_reference must be boolean")
     for key in ("token_budget", "context_tokens", "stride"):
         integer(ev.get(key), key, 2 if key == "context_tokens" else 1)
     if ev["context_tokens"] > 32768 or ev["stride"] >= ev["context_tokens"]:

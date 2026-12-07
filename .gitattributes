@@ -12,3 +12,5 @@ src/cachepilot/data/quality.txt text eol=lf
 # Preserve the original Windows worker artifact bytes as well as their values.
 examples/rtx3060ti-tuning/**/*.result.json -text whitespace=cr-at-eol
 examples/rtx3060ti-tuning/**/capacity.json -text whitespace=cr-at-eol
+examples/rtx3060ti-wikitext/**/*.result.json -text whitespace=cr-at-eol
+examples/rtx3060ti-wikitext/**/study.json -text whitespace=cr-at-eol

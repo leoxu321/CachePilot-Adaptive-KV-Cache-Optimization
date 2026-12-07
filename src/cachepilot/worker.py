@@ -29,12 +29,12 @@ def run(request):
         if not env["cuda_available"]:
             raise UnsupportedConfiguration(env["guidance"])
         seed_runtime(request["config"]["seed"])
-        from importlib.resources import files
-        import hashlib
+        from .corpus import load_corpus
+        _, corpus_metadata = load_corpus(request["config"]["evaluation"])
         identity = {"model": request["config"]["model"], "revision": request["revision"],
                     "settings": SETTINGS_V2, "seed": request["config"]["seed"],
                     "evaluation": request["config"]["evaluation"],
-                    "corpus_sha256": hashlib.sha256(files("cachepilot").joinpath("data/quality.txt").read_bytes()).hexdigest(),
+                    "corpus_sha256": corpus_metadata["corpus_sha256"],
                     "environment": comparison_environment(env)}
         record["suite_identity"] = identity
         record["suite_id"] = fingerprint(identity)
