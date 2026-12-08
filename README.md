@@ -54,6 +54,11 @@ See the [full real-data report](examples/rtx3060ti-wikitext/report.md),
 [resume/interview notes](docs/RESUME_NOTES.md). Timing still uses controlled
 synthetic prompts; WikiText supplies the quality evaluation.
 
+A [32-article replication](examples/rtx3060ti-articles/README.md) tested the 1.5B quality
+decision on 16,384 targets outside the original prefix. NF4 increased pooled perplexity
+by **8.58%** (paired article bootstrap interval **7.30–9.94%**). Ten of the 32 individual
+passages exceeded the 10% limit even though the pooled result passed.
+
 <!-- measured-results:start -->
 Generated from validated raw measurements; compare precisions within each workload/model only.
 

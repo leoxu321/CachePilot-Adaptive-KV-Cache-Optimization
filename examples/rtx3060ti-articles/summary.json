@@ -1,0 +1,15 @@
+{
+  "articles": 32,
+  "targets": 16384,
+  "fp16_ppl": 13.21132101789261,
+  "nf4_ppl": 14.34432966842386,
+  "ppl_increase_pct": 8.576043599249257,
+  "article_bootstrap_95_pct": [
+    7.297942964495218,
+    9.938636593067864
+  ],
+  "bootstrap_repetitions": 10000,
+  "bootstrap_seed": 42,
+  "articles_within_5_pct": 3,
+  "articles_within_10_pct": 22
+}

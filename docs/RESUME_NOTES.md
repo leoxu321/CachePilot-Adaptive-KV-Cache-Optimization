@@ -54,8 +54,13 @@ PPL tolerance, only NF4 fits the measured 1.5B workloads. Tightening tolerance t
 5% leaves none feasible. Relaxing memory to 7 GiB makes FP16 the latency winner.
 The result is a measured configuration choice, not an inferred learned policy.
 
-**Limits and next experiment.** Only one desktop GPU/Windows setup, two model
-families, synthetic timing prompts and one fixed text prefix. More process
-replicates, disjoint article samples, a second domain and profiler traces would
-test generality and explanations. Optional KV-cache quantization is a separate
-future experiment; it is not part of these weight-quantization results.
+**What happened on new articles?** I held the token budget fixed and sampled 32
+articles beyond the original prefix. For the 1.5B model, NF4 increased pooled
+perplexity by 8.58%, close to the original 8.30%. Ten of 32 passages exceeded
+10% individually. A user choosing a quality budget needs to decide whether it
+applies across a workload or to each passage. [Article replication](../examples/rtx3060ti-articles/README.md)
+
+**Limits and next experiment.** Measurements cover one Windows desktop GPU,
+two model families, synthetic timing prompts and English Wikipedia text. A
+second domain could test the quality result further. Profiler traces could
+test explanations for the latency differences.

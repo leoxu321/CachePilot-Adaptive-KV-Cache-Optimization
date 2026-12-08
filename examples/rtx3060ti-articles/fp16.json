@@ -1,0 +1,1507 @@
+{
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "precision": "fp16",
+  "precision_settings": {
+    "weights": "float16",
+    "compute": "float16",
+    "kv": "float16"
+  },
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+    "executable": "E:\\Projects\\CachePilot-Adaptive-KV-Cache-Optimization\\.venv\\Scripts\\python.exe",
+    "machine": "AMD64",
+    "cpu": "AMD64 Family 25 Model 33 Stepping 0, AuthenticAMD",
+    "system_ram_bytes": 34253627392,
+    "packages": {
+      "cachepilot": "0.2.0",
+      "torch": "2.10.0+cu128",
+      "transformers": "4.57.6",
+      "accelerate": "1.12.0",
+      "bitsandbytes": "0.49.2",
+      "huggingface-hub": "0.36.2",
+      "tokenizers": "0.22.2",
+      "safetensors": "0.8.0",
+      "numpy": "2.5.4",
+      "PyYAML": "6.0.3"
+    },
+    "cuda_available": true,
+    "environment": {
+      "CUDA_VISIBLE_DEVICES": null,
+      "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+      "PYTHONHASHSEED": "42",
+      "HF_HUB_OFFLINE": "1",
+      "PYTORCH_CUDA_ALLOC_CONF": null
+    },
+    "nvidia_smi": "0, NVIDIA GeForce RTX 3060 Ti, GPU-a2e03a77-241c-ffde-6f93-f63f45032af3, 610.88, 8192, 5221",
+    "torch_cuda_runtime": "12.8",
+    "cudnn_version": 91002,
+    "gpu": {
+      "name": "NVIDIA GeForce RTX 3060 Ti",
+      "total_memory_bytes": 8589279232,
+      "free_memory_bytes": 4284481536,
+      "runtime_total_bytes": 8589279232,
+      "compute_capability": [
+        8,
+        6
+      ],
+      "uuid": "a2e03a77-241c-ffde-6f93-f63f45032af3"
+    },
+    "missing_inference_packages": [],
+    "inference_ready": true,
+    "guidance": "CUDA is ready; native Windows is supported. WSL2 is optional."
+  },
+  "started_at": "2026-12-08T01:11:23.715717+00:00",
+  "seed": 42,
+  "source": "Salesforce/wikitext/wikitext-2-raw-v1/test",
+  "source_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "source_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+  "sampling": {
+    "eligible_articles": 56,
+    "excluded_prefix_end_char": 65978,
+    "original_prefix_token_hash": "36106ea03a06c6fcda39f883505a7a1ae2522d88d83406d6a707ca757cb44522"
+  },
+  "passages": [
+    {
+      "perplexity": 20.17891875492234,
+      "nll_sum": 1538.3748779296875,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 3426,
+        "title": "View of the World from 9th Avenue",
+        "article_tokens": 1523,
+        "offset": 714,
+        "token_ids_sha256": "324c67286ee47836a4f4b02e2825e2848f7a14f89d017c3ec2ac16ee8b7c074d",
+        "available_tokens": 1523,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "e6fe1c65769cad93a43dc58bde8d53ae0610b593d570d0ab61280cee3ee95d7b",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 925.185546875,
+          "reference_nll_sum": 925.185546875
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 613.1893310546875,
+          "reference_nll_sum": 613.1893310546875
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1538.3748779296875,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 6.9644539418777835,
+      "nll_sum": 993.6994323730469,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 789,
+        "title": "Temnospondyli",
+        "article_tokens": 10980,
+        "offset": 6924,
+        "token_ids_sha256": "801337d253294d087e2d5ecc0bdca6990509c04865dfbda723c54e43968eca34",
+        "available_tokens": 10980,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "9e5693dce7290b626ee45365ec25d204f3929dc02dc4148904d98d5eeb73c0b1",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 550.1465454101562,
+          "reference_nll_sum": 550.1465454101562
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 443.5528869628906,
+          "reference_nll_sum": 443.5528869628906
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 993.6994323730469,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 8.492451750572464,
+      "nll_sum": 1095.2590026855469,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 295,
+        "title": "1933 Treasure Coast hurricane",
+        "article_tokens": 2976,
+        "offset": 1393,
+        "token_ids_sha256": "236d3111ca2d13ded0123c0aea048ff5ca00beb10cc14f4c509b7ee9cbf1d25c",
+        "available_tokens": 2976,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "29e47ad4e77aaf1b537741415e26a24d2293c85c84a6935f44eacb29e1ecf4e6",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 639.3309936523438,
+          "reference_nll_sum": 639.3309936523438
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 455.9280090332031,
+          "reference_nll_sum": 455.9280090332031
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1095.2590026855469,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 6.527543874940755,
+      "nll_sum": 960.5277404785156,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 3825,
+        "title": "Typhoon Krosa ( 2013 )",
+        "article_tokens": 1298,
+        "offset": 284,
+        "token_ids_sha256": "02947ef10fec9998f9574fb9c120842fb5dfa735387826b7f993a857da37cdb8",
+        "available_tokens": 1298,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "4df040498d167deaf7f0b979273ec50914c2d80668e668fc2c2329978cc58c0a",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 492.505859375,
+          "reference_nll_sum": 492.505859375
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 468.0218811035156,
+          "reference_nll_sum": 468.0218811035156
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 960.5277404785156,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 10.314908429669897,
+      "nll_sum": 1194.7982177734375,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 1382,
+        "title": "2010 Claxton Shield",
+        "article_tokens": 1622,
+        "offset": 318,
+        "token_ids_sha256": "09b526baab4e5d204b53e2d23d25ec6b36fe0f7ad2d27f6577b35d53485f65ba",
+        "available_tokens": 1622,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "514881f01931f659783cac1d89bf5d6f973cd1a1168f082e3f90734c2cd9ee9f",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 670.7252807617188,
+          "reference_nll_sum": 670.7252807617188
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 524.0729370117188,
+          "reference_nll_sum": 524.0729370117188
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1194.7982177734375,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 20.048943427830526,
+      "nll_sum": 1535.0663452148438,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 1265,
+        "title": "Imagism",
+        "article_tokens": 4352,
+        "offset": 881,
+        "token_ids_sha256": "8f97c232a381b5fa7f1cf8596c83c33759a063cb97bd8f845fd815e13ec71cc2",
+        "available_tokens": 4352,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "4d6e2615d19bf9d5e0ed553de475586c34a140a55e3fc16dfef5ce3bcfcd25c5",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 736.6060180664062,
+          "reference_nll_sum": 736.6060180664062
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 798.4603271484375,
+          "reference_nll_sum": 798.4603271484375
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1535.0663452148438,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 22.074230695488534,
+      "nll_sum": 1584.33837890625,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 1223,
+        "title": "Head VI",
+        "article_tokens": 4541,
+        "offset": 3920,
+        "token_ids_sha256": "85a5bfe57673e62fd13e1a520293474ecf2e7b43ee515751d39f61d1ba4307ec",
+        "available_tokens": 4541,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "f956b52242d8ca987f42a2c8c02734f4a2a4f91346a2becf08166686a81c83e3",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 888.4515380859375,
+          "reference_nll_sum": 888.4515380859375
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 695.8868408203125,
+          "reference_nll_sum": 695.8868408203125
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1584.33837890625,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 11.15439692388332,
+      "nll_sum": 1234.85888671875,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 930,
+        "title": "Osbert de Bayeux",
+        "article_tokens": 1206,
+        "offset": 344,
+        "token_ids_sha256": "94017fe8084b0468712f3ebe403a4bd635c8145e86e17b184245aa10971676ef",
+        "available_tokens": 1206,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "d074b8e22a5f4b9a801a7acebc0d7d2b1b01da76e09b70c59ff0c9e3f80915ae",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 649.1420288085938,
+          "reference_nll_sum": 649.1420288085938
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 585.7168579101562,
+          "reference_nll_sum": 585.7168579101562
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1234.85888671875,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 9.070984539184957,
+      "nll_sum": 1129.0013732910156,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 4024,
+        "title": "German Type UB I submarine",
+        "article_tokens": 4259,
+        "offset": 418,
+        "token_ids_sha256": "7fcee99b801ed8aa1aaf9c2f39a5eebc25386cec77c2fbb10ca0f50ad079f469",
+        "available_tokens": 4259,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "6f7d4c5541563d6bb2055fba636d098b85151d0465e300f5e303d68a1509ffc9",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 695.4830322265625,
+          "reference_nll_sum": 695.4830322265625
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 433.5183410644531,
+          "reference_nll_sum": 433.5183410644531
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1129.0013732910156,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 26.855550106660264,
+      "nll_sum": 1684.721923828125,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 734,
+        "title": "The Portage to San Cristobal of A.H.",
+        "article_tokens": 3472,
+        "offset": 379,
+        "token_ids_sha256": "baf19bf1c3b8d5d78b22c7dee15dae11b82227ea977e64aea81bcc5ce36a6c62",
+        "available_tokens": 3472,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "0d98dc63bd53da1c68a442af0a84f84110cfeaf07a65153e872880acb1259ec2",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 866.4930419921875,
+          "reference_nll_sum": 866.4930419921875
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 818.2288818359375,
+          "reference_nll_sum": 818.2288818359375
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1684.721923828125,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 22.210797544718655,
+      "nll_sum": 1587.4962158203125,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 3636,
+        "title": "Weevils Wobble But They Don 't Go Down",
+        "article_tokens": 1763,
+        "offset": 778,
+        "token_ids_sha256": "9a6c16d34b35341e196ad333179e45aef2ed273b34e83926b72e0a15e3d88c66",
+        "available_tokens": 1763,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "378ab811b67d3d4eedbd0f3c10120e467c231f485252407e8200a665495b5fa6",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 904.0269775390625,
+          "reference_nll_sum": 904.0269775390625
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 683.46923828125,
+          "reference_nll_sum": 683.46923828125
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1587.4962158203125,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 15.270057046755468,
+      "nll_sum": 1395.6576538085938,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 2991,
+        "title": "Manila",
+        "article_tokens": 12947,
+        "offset": 1584,
+        "token_ids_sha256": "c5e59a709e17264c6d704ccc3e3a378da5340b6e0b39f0b000303cd839b543fb",
+        "available_tokens": 12947,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "9d8f3ad74315aee6e3a67df773a35afc8373d1570e56d6d194a14031deb549ca",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 748.7785034179688,
+          "reference_nll_sum": 748.7785034179688
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 646.879150390625,
+          "reference_nll_sum": 646.879150390625
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1395.6576538085938,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 21.394236369743698,
+      "nll_sum": 1568.3182373046875,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 704,
+        "title": "Little Gidding ( poem )",
+        "article_tokens": 1988,
+        "offset": 735,
+        "token_ids_sha256": "fe71a0ad759fdd86d9b9a285119611ddd39693f813db2e520e50a8c1af810b75",
+        "available_tokens": 1988,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "a4523d766cb33f6a080f6ce7160849de533b67bc1f104b35ae99cbf767506fc2",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 856.953369140625,
+          "reference_nll_sum": 856.953369140625
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 711.3648681640625,
+          "reference_nll_sum": 711.3648681640625
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1568.3182373046875,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 14.149176365155958,
+      "nll_sum": 1356.6240844726562,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 3296,
+        "title": "Free Derry",
+        "article_tokens": 6028,
+        "offset": 2817,
+        "token_ids_sha256": "c34085e8c021ea141438d6deca7806fc40f693b402ad29213593c1875870742f",
+        "available_tokens": 6028,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "dcc466076f5081c6923443f30ec50eef556616c8c1b47e7ea2ac9f50ee7a4175",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 727.7105102539062,
+          "reference_nll_sum": 727.7105102539062
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 628.91357421875,
+          "reference_nll_sum": 628.91357421875
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1356.6240844726562,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 13.449927975715438,
+      "nll_sum": 1330.674560546875,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 2315,
+        "title": "QuackShot",
+        "article_tokens": 1941,
+        "offset": 1236,
+        "token_ids_sha256": "853cafd80927693ec140d17a7f6802caa25bb5b612ec9fef4dbaed5f99dd6ca4",
+        "available_tokens": 1941,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "dfdedfad3f92c0e74814e9526af9034d0a075e76482ea280c71410d6f02a4891",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 576.8303833007812,
+          "reference_nll_sum": 576.8303833007812
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 753.8441772460938,
+          "reference_nll_sum": 753.8441772460938
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1330.674560546875,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 13.222662150129972,
+      "nll_sum": 1321.9492797851562,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 322,
+        "title": "Second Battle of Naktong Bulge",
+        "article_tokens": 12445,
+        "offset": 4333,
+        "token_ids_sha256": "e9b33f8cc696aea6ff39c5a846b87290ae7f1215b2df7fcfaaf84cc354c94c62",
+        "available_tokens": 12445,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "2facf3c87afd03cc8b785d8b2056c6e18dc617fb83d436c7bbc3b9d8c8150a0c",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 733.0371704101562,
+          "reference_nll_sum": 733.0371704101562
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 588.912109375,
+          "reference_nll_sum": 588.912109375
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1321.9492797851562,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 14.291437443835195,
+      "nll_sum": 1361.7462158203125,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 4122,
+        "title": "Military history of Gibraltar during World War II",
+        "article_tokens": 6629,
+        "offset": 355,
+        "token_ids_sha256": "a20cf6a9985b10c8740891d6217672b30f61126262092fb5e11b00ee9c9f83ab",
+        "available_tokens": 6629,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "5d7d325ad7c3553fef2bcd7a2f256a88e3a10ed8ac173474d3872a9a0e49848a",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 706.4598388671875,
+          "reference_nll_sum": 706.4598388671875
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 655.286376953125,
+          "reference_nll_sum": 655.286376953125
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1361.7462158203125,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 13.71371464950564,
+      "nll_sum": 1340.6189575195312,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 3722,
+        "title": "New York State Route 93",
+        "article_tokens": 3407,
+        "offset": 1881,
+        "token_ids_sha256": "8a609cf5bf661577165b4bc8c07aaf18a8c2bfae5e3fffdaf94355ca1cdabeae",
+        "available_tokens": 3407,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "1afd9af0c86f38d717f97fe25df0a24e06d221b5f063e19874add025fbbe1906",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 757.9658203125,
+          "reference_nll_sum": 757.9658203125
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 582.6531372070312,
+          "reference_nll_sum": 582.6531372070312
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1340.6189575195312,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 12.462315984712962,
+      "nll_sum": 1291.627197265625,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 1200,
+        "title": "Josepha Petrick Kemarre",
+        "article_tokens": 1310,
+        "offset": 549,
+        "token_ids_sha256": "f1e26bda993f400289766bfa6589d1b6909e8abad42b0ce87452cb0cefe13156",
+        "available_tokens": 1310,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "f9e5a3a3ea75a1b4db9209c4e934496ccf0db2b682cf3bc3c9abf1e84f305f92",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 639.600341796875,
+          "reference_nll_sum": 639.600341796875
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 652.02685546875,
+          "reference_nll_sum": 652.02685546875
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1291.627197265625,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 10.729907694804169,
+      "nll_sum": 1214.993896484375,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 3863,
+        "title": "Hannah Dodd",
+        "article_tokens": 1170,
+        "offset": 127,
+        "token_ids_sha256": "05b17c29a605793c57d79343c2d2717f7a627bc4ee3e4687d139e498d1149945",
+        "available_tokens": 1170,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "363efcb74421412c74e29386579cb446cc0af63e34086dd23de57aac2142c197",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 628.020751953125,
+          "reference_nll_sum": 628.020751953125
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 586.97314453125,
+          "reference_nll_sum": 586.97314453125
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1214.993896484375,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 17.02657854637776,
+      "nll_sum": 1451.4050903320312,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 2726,
+        "title": "Christopher Gore",
+        "article_tokens": 4907,
+        "offset": 3100,
+        "token_ids_sha256": "ea81e471ce4e6563ff4d482bc83a9c49c493546f16d8db8b00687edd2f3720ae",
+        "available_tokens": 4907,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "3f219d9797462c312a23048edeb445713bf7990bf82421aa41061dcf3e5251cb",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 769.3599853515625,
+          "reference_nll_sum": 769.3599853515625
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 682.0451049804688,
+          "reference_nll_sum": 682.0451049804688
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1451.4050903320312,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 8.791989819807085,
+      "nll_sum": 1113.0066223144531,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 3399,
+        "title": "Chad at the 2008 Summer Olympics",
+        "article_tokens": 1363,
+        "offset": 80,
+        "token_ids_sha256": "ca1f7c9a290e1d4aa9f97f1ab86800bbd96f76527642e5b5be77130293712bdd",
+        "available_tokens": 1363,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "7cb80f40bd6c84814af83e2e12dd7a074e0f9c00e8755693d44aca98cc2cc84e",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 638.99658203125,
+          "reference_nll_sum": 638.99658203125
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 474.0100402832031,
+          "reference_nll_sum": 474.0100402832031
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1113.0066223144531,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 5.888933578245815,
+      "nll_sum": 907.8143615722656,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 1085,
+        "title": "Clayton Kershaw",
+        "article_tokens": 8686,
+        "offset": 4522,
+        "token_ids_sha256": "2b36a695201f3f34bb72ef28664e4b4a84dae493d5f560fca91b87ba9ccea109",
+        "available_tokens": 8686,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "aeaaa2649ca367b2490eed3736226bed183d3de52bd4f34d838d082408893295",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 484.2025146484375,
+          "reference_nll_sum": 484.2025146484375
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 423.6118469238281,
+          "reference_nll_sum": 423.6118469238281
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 907.8143615722656,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 12.713710508831737,
+      "nll_sum": 1301.8526611328125,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 2249,
+        "title": "Light Tank Mk VII Tetrarch",
+        "article_tokens": 7280,
+        "offset": 2401,
+        "token_ids_sha256": "249ab398e9053fbb140e0a3f5406fde0f49b53efffc5f8cb701b65b75720153a",
+        "available_tokens": 7280,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "baad6c46ce4a2b7284d844e748d05d57e4f166b6208585f0057d91db78d35b7d",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 696.6614379882812,
+          "reference_nll_sum": 696.6614379882812
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 605.1912231445312,
+          "reference_nll_sum": 605.1912231445312
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1301.8526611328125,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 25.586300845599833,
+      "nll_sum": 1659.9332275390625,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 3265,
+        "title": "The Heart of Ezra Greer",
+        "article_tokens": 1303,
+        "offset": 643,
+        "token_ids_sha256": "04dd269ba931f3b5b9c5d988dad99f2ff9f438715b1ac724bf36f958ea7bc1ae",
+        "available_tokens": 1303,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "2c94a014a965c764cc31772b092e2b8c4f262c9020e929deb30c57f97dd5debc",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 917.590087890625,
+          "reference_nll_sum": 917.590087890625
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 742.3431396484375,
+          "reference_nll_sum": 742.3431396484375
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1659.9332275390625,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 20.435138657546723,
+      "nll_sum": 1544.8350219726562,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 2594,
+        "title": "American Beauty ( 1999 film )",
+        "article_tokens": 16353,
+        "offset": 10133,
+        "token_ids_sha256": "e34cd0beef1ae9acdecdda298b4400e7117f42f957e80a9bf03e70cd375ead0b",
+        "available_tokens": 16353,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "fdcc048c49dcf31e891adf9849b111344ea16b2907e7b687435d3d31721c5a8f",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 828.1548461914062,
+          "reference_nll_sum": 828.1548461914062
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 716.68017578125,
+          "reference_nll_sum": 716.68017578125
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1544.8350219726562,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 13.680483483683428,
+      "nll_sum": 1339.3767700195312,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 1430,
+        "title": "Independiente ( Ricardo Arjona album )",
+        "article_tokens": 4645,
+        "offset": 2962,
+        "token_ids_sha256": "0fe653275c6cf8372f4d1deffe81f8e24f6168c9b794a0cd943f357c250a739d",
+        "available_tokens": 4645,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "625b876a99b3fbb1725454a1f61185de410113f8ac4a50b2b5038df266b17e51",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 782.4593505859375,
+          "reference_nll_sum": 782.4593505859375
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 556.9174194335938,
+          "reference_nll_sum": 556.9174194335938
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1339.3767700195312,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 18.756560576657126,
+      "nll_sum": 1500.9503173828125,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 3841,
+        "title": "Kirby 's Block Ball",
+        "article_tokens": 1189,
+        "offset": 591,
+        "token_ids_sha256": "1132ab6958d221b8f9988d1f9504140240bd367c39626415cf87ab342014dfd4",
+        "available_tokens": 1189,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "826416f54aee282a529b7327ee3789e8dce328face08919fb78d70584d675d38",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 773.49951171875,
+          "reference_nll_sum": 773.49951171875
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 727.4508056640625,
+          "reference_nll_sum": 727.4508056640625
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1500.9503173828125,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 10.800534647699294,
+      "nll_sum": 1218.3529663085938,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 2227,
+        "title": "No. 20 Squadron RAAF",
+        "article_tokens": 1921,
+        "offset": 393,
+        "token_ids_sha256": "f12d236cfa448706e50667b0960828312a0c410f95dd71a01dd054218b73e1bf",
+        "available_tokens": 1921,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "11e9873b57a1a02a227f2b97d72c49b03d5a0e673d76824e67a9d6a650cc6fc6",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 653.776123046875,
+          "reference_nll_sum": 653.776123046875
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 564.5768432617188,
+          "reference_nll_sum": 564.5768432617188
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1218.3529663085938,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 9.042392958722953,
+      "nll_sum": 1127.385009765625,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 264,
+        "title": "Dick Rifenburg",
+        "article_tokens": 2563,
+        "offset": 284,
+        "token_ids_sha256": "a959aca025bd3698491f514d574999ea656206e6c1371af59be24f88d44b096d",
+        "available_tokens": 2563,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "d8c4a8c2113367e0b2b9369691bf6a2c2872a05f9ce9f3f69189710c264169a1",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 544.0777587890625,
+          "reference_nll_sum": 544.0777587890625
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 583.3072509765625,
+          "reference_nll_sum": 583.3072509765625
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1127.385009765625,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 15.113183911350198,
+      "nll_sum": 1390.3705444335938,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 2159,
+        "title": "The Snowmen",
+        "article_tokens": 5167,
+        "offset": 375,
+        "token_ids_sha256": "0e5716ded003eaec4dc41014c33e5c35a3ff930bcf7c9fd4ee5f633363d313c5",
+        "available_tokens": 5167,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "ff0a88792691432b1475160dbaa18eb89931d96684af2f1f519000d8d431c9f8",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 776.9795532226562,
+          "reference_nll_sum": 776.9795532226562
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 613.3909912109375,
+          "reference_nll_sum": 613.3909912109375
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1390.3705444335938,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    },
+    {
+      "perplexity": 7.227526986659896,
+      "nll_sum": 1012.6832275390625,
+      "target_tokens": 512,
+      "protocol": {
+        "token_budget": 512,
+        "context_tokens": 512,
+        "stride": 256,
+        "verify_reference": true,
+        "row": 3355,
+        "title": "Come What ( ever ) May",
+        "article_tokens": 2747,
+        "offset": 933,
+        "token_ids_sha256": "e834ba6604cc61029557afc17beedc634c6fe2febe82f00f0416a26dd794a07a",
+        "available_tokens": 2747,
+        "add_special_tokens": false,
+        "chat_template": false,
+        "rule": "sliding-window-v1; first token context only; each target scored once"
+      },
+      "protocol_id": "9a200f055fa14c5029229706b35ceb2fc1af3d8598f22af8b405a2c869b222a8",
+      "windows": [
+        {
+          "input_start": 0,
+          "input_end": 257,
+          "target_start": 1,
+          "target_tokens": 256,
+          "nll_sum": 542.65478515625,
+          "reference_nll_sum": 542.65478515625
+        },
+        {
+          "input_start": 1,
+          "input_end": 513,
+          "target_start": 257,
+          "target_tokens": 256,
+          "nll_sum": 470.0284423828125,
+          "reference_nll_sum": 470.0284423828125
+        }
+      ],
+      "reference_check": {
+        "passed": true,
+        "nll_sum": 1012.6832275390625,
+        "relative_tolerance": 1e-05,
+        "absolute_tolerance": 1e-05
+      }
+    }
+  ]
+}

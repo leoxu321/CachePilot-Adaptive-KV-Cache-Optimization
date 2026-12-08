@@ -128,15 +128,22 @@ def generate_once(model, input_ids, output_tokens):
 
 
 def evaluate_model(model, tokenizer, config):
-    import torch
-    import torch.nn.functional as F
     from .corpus import load_corpus
     corpus, metadata = load_corpus(config)
     ids = tokenizer.encode(corpus, add_special_tokens=False)
     budget = config["token_budget"]
     if len(ids) < budget + 1:
         raise ValueError(f"Corpus has {len(ids)} tokens; needs {budget + 1}. Reduce token_budget.")
-    selected = ids[:budget + 1]
+    return evaluate_tokens(model, ids[:budget + 1], config, metadata, len(ids))
+
+
+def evaluate_tokens(model, selected, config, metadata, available_tokens):
+    """Score a predetermined passage with the same rules as the corpus evaluator."""
+    import torch
+    import torch.nn.functional as F
+    budget = config["token_budget"]
+    if len(selected) != budget + 1:
+        raise ValueError("Selected passage must contain one context token plus the target budget")
     nll_sum = 0.0
     windows = []
     reference_nll = 0.0
@@ -164,7 +171,7 @@ def evaluate_model(model, tokenizer, config):
                 del labels, reference
             del inputs
     protocol = {**config, **metadata,
-                "token_ids_sha256": fingerprint(selected), "available_tokens": len(ids),
+                "token_ids_sha256": fingerprint(selected), "available_tokens": available_tokens,
                 "add_special_tokens": False, "chat_template": False,
                 "rule": "sliding-window-v1; first token context only; each target scored once"}
     result = {"perplexity": perplexity(nll_sum, budget), "nll_sum": nll_sum,
